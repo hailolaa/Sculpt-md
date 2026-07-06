@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ButtonLink } from "../components/common/ButtonLink.jsx";
 import { ImageFrame } from "../components/common/ImageFrame.jsx";
 import { Section } from "../components/common/Section.jsx";
@@ -7,6 +8,48 @@ import { ResultsGrid } from "../components/sections/ResultsGrid.jsx";
 import { MotionCard, MotionSection, StaggerGrid } from "../components/motion/MotionPrimitives.jsx";
 import { homeTreatments, media, pages, reviews } from "../data/siteData.js";
 import gmcLogo from "../assets/gmc-logo.png";
+
+function heroTextMotion(shouldReduceMotion, index = 0) {
+  return {
+    initial: {
+      opacity: 0,
+      y: 42,
+      scale: 0.985,
+      filter: "blur(14px)",
+      clipPath: "inset(0 0 100% 0)"
+    },
+    animate: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      filter: "blur(0px)",
+      clipPath: "inset(0 0 0% 0)"
+    },
+    transition: {
+      duration: 1.08,
+      delay: 0.2 + index * 0.16,
+      ease: [0.16, 1, 0.3, 1]
+    },
+    style: {
+      willChange: "transform, opacity, filter, clip-path"
+    }
+  };
+}
+
+const heroButtonMotion = {
+  initial: { opacity: 0, y: 38, scale: 0.985, filter: "blur(12px)" },
+  animate: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)"
+  },
+  transition: {
+    duration: 1,
+    delay: 0.76,
+    ease: [0.16, 1, 0.3, 1]
+  }
+};
 
 const safetyItems = [
   "FDA-Approved Non-Surgical Treatments in London",
@@ -96,20 +139,21 @@ function SafetyIcon({ type }) {
 
 export function HomePage() {
   const hero = pages.home.hero;
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <>
       <MotionSection className="hero home-hero" style={{ backgroundImage: `url(${hero.imageSrc})` }}>
         <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">{hero.eyebrow}</p>
-            <h1>{hero.title}</h1>
-            <p>{hero.text}</p>
-            <div className="button-row">
+          <motion.div className="hero-copy" key={hero.title}>
+            <motion.p className="eyebrow" {...heroTextMotion(shouldReduceMotion, 0)}>{hero.eyebrow}</motion.p>
+            <motion.h1 {...heroTextMotion(shouldReduceMotion, 1)}>{hero.title}</motion.h1>
+            <motion.p {...heroTextMotion(shouldReduceMotion, 2)}>{hero.text}</motion.p>
+            <motion.div className="button-row" {...heroButtonMotion}>
               <ButtonLink>Book now</ButtonLink>
               <ButtonLink variant="secondary">Claim your Free Consultation</ButtonLink>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </MotionSection>
 

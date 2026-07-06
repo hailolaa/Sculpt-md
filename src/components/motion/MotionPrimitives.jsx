@@ -3,24 +3,27 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const viewport = {
   once: true,
-  amount: 0.12,
-  margin: "0px 0px -10% 0px"
+  amount: 0.18,
+  margin: "0px 0px -14% 0px"
 };
 
 const sectionFade = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, y: 34, filter: "blur(10px)" },
   visible: {
     opacity: 1,
-    transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] }
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.95, ease: [0.16, 1, 0.3, 1] }
   }
 };
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.46, ease: [0.16, 1, 0.3, 1] }
+    filter: "blur(0px)",
+    transition: { duration: 0.78, ease: [0.16, 1, 0.3, 1] }
   }
 };
 
@@ -90,6 +93,17 @@ export const stagger = {
 
 export function MotionSection({ children, className = "", ...props }) {
   const shouldReduceMotion = useReducedMotion();
+  const isHeroSection = /\b(home-hero|page-hero|about-hero-section|sofwave-hero|treatment-match-hero|legal-hero|hero)\b/.test(
+    className
+  );
+
+  if (isHeroSection) {
+    return (
+      <motion.section className={className} initial={false} style={{ willChange: "auto" }} {...props}>
+        {children}
+      </motion.section>
+    );
+  }
 
   return (
     <motion.section
@@ -225,8 +239,8 @@ function getMediaVariants(className) {
 
 const mediaViewport = {
   once: true,
-  amount: 0.28,
-  margin: "0px 0px -12% 0px"
+  amount: 0.22,
+  margin: "0px 0px -16% 0px"
 };
 
 export function MotionFigure({ children, className = "", ...props }) {

@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { MotionFigure, MotionPicture, MotionSection } from "../components/motion/MotionPrimitives.jsx";
 import { contact, media, pages } from "../data/siteData.js";
 import aboutClinicWide from "../assets/about/about-clinic.webp";
@@ -8,33 +9,63 @@ import gmcLiveLogo from "../assets/about/gmc-live.webp";
 import technologyGrid from "../assets/about/sculptmd-mark.webp";
 import technologyStrip from "../assets/about/technology-strip.webp";
 
+function heroTextMotion(shouldReduceMotion, index = 0) {
+  return {
+    initial: {
+      opacity: 0,
+      y: 42,
+      scale: 0.985,
+      filter: "blur(14px)",
+      clipPath: "inset(0 0 100% 0)"
+    },
+    animate: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      filter: "blur(0px)",
+      clipPath: "inset(0 0 0% 0)"
+    },
+    transition: {
+      duration: 1.08,
+      delay: 0.2 + index * 0.16,
+      ease: [0.16, 1, 0.3, 1]
+    },
+    style: {
+      willChange: "transform, opacity, filter, clip-path"
+    }
+  };
+}
+
 export function AboutPage() {
   const about = pages.about;
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="about-page">
       <MotionSection className="about-hero-section">
         <div className="container">
-          <h1>{about.title}</h1>
+          <motion.h1 {...heroTextMotion(shouldReduceMotion, 0)}>
+            {about.title}
+          </motion.h1>
           <div className="about-hero-grid">
             <MotionPicture className="about-collage">
               <source media="(max-width: 720px)" srcSet={aboutClinicTall} />
               <img src={aboutClinicWide} alt="Neo Aesthetic Clinic" loading="eager" />
             </MotionPicture>
-            <div className="about-intro-copy">
-              <h2>{about.introTitle}</h2>
+            <motion.div className="about-intro-copy" key={about.introTitle}>
+              <motion.h2 {...heroTextMotion(shouldReduceMotion, 1)}>{about.introTitle}</motion.h2>
               {about.paragraphs.slice(0, 2).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <motion.p key={paragraph} {...heroTextMotion(shouldReduceMotion, 2)}>{paragraph}</motion.p>
               ))}
-            </div>
+            </motion.div>
           </div>
-          <div className="about-hero-proof">
-            <p>{about.paragraphs[2]}</p>
-            <div className="about-accreditations" aria-label="SculptMD accreditations">
+          <motion.div className="about-hero-proof">
+            <motion.p {...heroTextMotion(shouldReduceMotion, 3)}>{about.paragraphs[2]}</motion.p>
+            <motion.div className="about-accreditations" aria-label="SculptMD accreditations" {...heroTextMotion(shouldReduceMotion, 4)}>
               <img src={media.fdaLogo} alt="FDA approved" loading="lazy" />
               <img className="about-gmc-logo" src={gmcLiveLogo} alt="General Medical Council" loading="lazy" />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </MotionSection>
 

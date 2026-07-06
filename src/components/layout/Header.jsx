@@ -1,10 +1,26 @@
 import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { navLinks, contact } from "../../data/siteData.js";
 import { ButtonLink } from "../common/ButtonLink.jsx";
 import { navigateTo } from "../../app/router.js";
 
 export function Header({ currentPath }) {
   const [open, setOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const headerMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: -18 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+      };
+  const tapMotion = shouldReduceMotion
+    ? {}
+    : {
+        whileHover: { y: -1.5 },
+        whileTap: { scale: 0.975 },
+        transition: { type: "spring", stiffness: 220, damping: 24, mass: 0.9 }
+      };
 
   function go(path) {
     navigateTo(path);
@@ -13,24 +29,25 @@ export function Header({ currentPath }) {
   }
 
   return (
-    <header className="site-header">
+    <motion.header className="site-header" {...headerMotion}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <div className="top-offer">1 Free Session every 5 Sessions bought on Emsculpt NEO or EMSELLA</div>
       <div className="nav-shell">
-        <button className="brand" onClick={() => go("/")} aria-label="SculptMD home">
+        <motion.button className="brand" onClick={() => go("/")} aria-label="SculptMD home" {...tapMotion}>
           <span>SculptMD</span>
-        </button>
+        </motion.button>
         <nav className="desktop-nav" aria-label="Primary">
           {navLinks.map((link) => (
-            <button
+            <motion.button
               key={link.path}
               className={currentPath === link.path ? "active" : ""}
               onClick={() => go(link.path)}
+              {...tapMotion}
             >
               {link.label}
-            </button>
+            </motion.button>
           ))}
         </nav>
         <div className="nav-actions">
@@ -38,21 +55,36 @@ export function Header({ currentPath }) {
             {contact.phoneHeader}
           </a>
           <ButtonLink>Book now</ButtonLink>
-          <button className="menu-toggle" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
-            <span aria-hidden="true">☰</span>
+          <motion.button
+            className="menu-toggle"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            {...tapMotion}
+          >
+            <span className="menu-bars" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
             <span className="sr-only">Menu</span>
-          </button>
+          </motion.button>
         </div>
       </div>
       {open && (
-        <nav className="mobile-nav" aria-label="Mobile">
+        <motion.nav
+          className="mobile-nav"
+          aria-label="Mobile"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        >
           {navLinks.map((link) => (
-            <button key={link.path} onClick={() => go(link.path)}>
+            <motion.button key={link.path} onClick={() => go(link.path)} {...tapMotion}>
               {link.label}
-            </button>
+            </motion.button>
           ))}
-        </nav>
+        </motion.nav>
       )}
-    </header>
+    </motion.header>
   );
 }

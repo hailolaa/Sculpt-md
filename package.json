@@ -9,6 +9,8 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@tsparticles/react": "^4.3.1",
+    "@tsparticles/slim": "^4.3.1",
     "@vitejs/plugin-react": "^5.0.0",
     "framer-motion": "^12.42.2",
     "react": "^19.1.0",

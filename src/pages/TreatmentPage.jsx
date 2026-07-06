@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ButtonLink } from "../components/common/ButtonLink.jsx";
 import { ImageFrame } from "../components/common/ImageFrame.jsx";
 import { MotionFigure, MotionSection } from "../components/motion/MotionPrimitives.jsx";
@@ -19,6 +20,42 @@ const emsellaVideoSrc = "https://sculptmd.co.uk/wp-content/uploads/2025/10/BTL_E
 const aestheticVideoSrc = "https://www.youtube-nocookie.com/embed/XHOmBV4js_E?rel=0";
 const functionalVideoSrc = "https://www.youtube-nocookie.com/embed/XHOmBV4js_E?rel=0";
 
+function useHeroTextMotion() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const itemMotion = (index = 0) => {
+    return {
+      initial: {
+        opacity: 0,
+        y: 42,
+        scale: 0.985,
+        filter: "blur(14px)",
+        clipPath: "inset(0 0 100% 0)"
+      },
+      animate: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: "blur(0px)",
+        clipPath: "inset(0 0 0% 0)"
+      },
+      transition: {
+        duration: 1.08,
+        delay: 0.2 + index * 0.16,
+        ease: [0.16, 1, 0.3, 1]
+      },
+      style: {
+        willChange: "transform, opacity, filter, clip-path"
+      }
+    };
+  };
+
+  return {
+    shouldReduceMotion,
+    itemMotion
+  };
+}
+
 function CheckList({ items }) {
   return (
     <ul className="sofwave-check-list">
@@ -32,30 +69,35 @@ function CheckList({ items }) {
 function SofwavePage({ page }) {
   const [introTitle, ...introText] = page.intro;
   const howItWorks = page.sections[0];
+  const { itemMotion } = useHeroTextMotion();
 
   return (
     <div className="sofwave-page">
       <MotionSection className="sofwave-hero">
         <div className="container">
-          <h1>{page.title}</h1>
+          <motion.h1 {...itemMotion(0)}>
+            {page.title}
+          </motion.h1>
           <div className="sofwave-hero-grid">
             <MotionFigure className="sofwave-hero-image">
               <img src={sofwaveHeroImage} alt={page.imageLabel} loading="eager" />
             </MotionFigure>
-            <div className="sofwave-hero-copy">
-              <h2>{page.subtitle}</h2>
-              <p className="sofwave-price">{page.price}</p>
-              <p className="sofwave-note">{page.note}</p>
-              <ButtonLink>Reserve Your Session</ButtonLink>
-              <div className="sofwave-intro-copy">
+            <motion.div className="sofwave-hero-copy" key={page.title}>
+              <motion.h2 {...itemMotion(1)}>{page.subtitle}</motion.h2>
+              <motion.p className="sofwave-price" {...itemMotion(2)}>{page.price}</motion.p>
+              <motion.p className="sofwave-note" {...itemMotion(3)}>{page.note}</motion.p>
+              <motion.div {...itemMotion(4)}>
+                <ButtonLink>Reserve Your Session</ButtonLink>
+              </motion.div>
+              <motion.div className="sofwave-intro-copy" {...itemMotion(5)}>
                 <p>
                   <strong>{introTitle}</strong>
                 </p>
                 {introText.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
         <div className="sofwave-stat-strip">
@@ -270,27 +312,32 @@ function RemainingTreatmentPage({ page }) {
   const isFunctional = page.slug === "emsculpt-functional";
   const isEmsella = page.slug === "emsella";
   const heroImage = treatmentHeroImages[page.slug];
+  const { itemMotion } = useHeroTextMotion();
 
   return (
     <div className={`treatment-match-page treatment-match-${page.slug}`}>
       <MotionSection className="treatment-match-hero">
         <div className="container">
-          <h1>{page.title}</h1>
+          <motion.h1 {...itemMotion(0)}>
+            {page.title}
+          </motion.h1>
           <div className="treatment-match-hero-grid">
             <MotionFigure className="treatment-match-hero-image">
               <img src={heroImage} alt={page.imageLabel} loading="eager" />
             </MotionFigure>
-            <div className="treatment-match-hero-copy">
-              <h2>{page.subtitle}</h2>
-              <p className="treatment-match-price">{page.price}</p>
-              <p className="treatment-match-note">{page.note}</p>
-              <ButtonLink>Reserve Your Session</ButtonLink>
-              <div className="treatment-match-intro">
+            <motion.div className="treatment-match-hero-copy" key={page.title}>
+              <motion.h2 {...itemMotion(1)}>{page.subtitle}</motion.h2>
+              <motion.p className="treatment-match-price" {...itemMotion(2)}>{page.price}</motion.p>
+              <motion.p className="treatment-match-note" {...itemMotion(3)}>{page.note}</motion.p>
+              <motion.div {...itemMotion(4)}>
+                <ButtonLink>Reserve Your Session</ButtonLink>
+              </motion.div>
+              <motion.div className="treatment-match-intro" {...itemMotion(5)}>
                 {page.intro.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
         <TreatmentStatStrip stats={page.stats} />
@@ -495,6 +542,8 @@ function RemainingTreatmentPage({ page }) {
 }
 
 export function TreatmentPage({ page }) {
+  const { itemMotion } = useHeroTextMotion();
+
   if (!page) return null;
 
   if (page.slug === "sofwave") {
@@ -509,13 +558,15 @@ export function TreatmentPage({ page }) {
     <>
       <MotionSection className="hero page-hero">
         <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1>{page.title}</h1>
-            <h2>{page.subtitle}</h2>
-            <p className="price hero-price">{page.price}</p>
-            <p className="offer">{page.note}</p>
-            <ButtonLink>Reserve Your Session</ButtonLink>
-          </div>
+          <motion.div className="hero-copy" key={page.title}>
+            <motion.h1 {...itemMotion(0)}>{page.title}</motion.h1>
+            <motion.h2 {...itemMotion(1)}>{page.subtitle}</motion.h2>
+            <motion.p className="price hero-price" {...itemMotion(2)}>{page.price}</motion.p>
+            <motion.p className="offer" {...itemMotion(3)}>{page.note}</motion.p>
+            <motion.div {...itemMotion(4)}>
+              <ButtonLink>Reserve Your Session</ButtonLink>
+            </motion.div>
+          </motion.div>
           <ImageFrame label={page.imageLabel} src={page.imageSrc} />
         </div>
       </MotionSection>

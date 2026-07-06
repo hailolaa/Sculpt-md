@@ -429,7 +429,13 @@ function RemainingTreatmentPage({ page }) {
               </MotionFigure>
             </div>
           </MotionSection>
-          <MotionSection className="match-power-section match-functional-power">
+          <MotionSection
+            className="match-power-section match-functional-power"
+            style={{ "--functional-aging-bg": `url(${functionalAgingImage})` }}
+          >
+            <MotionFigure className="match-functional-aging-image" aria-hidden="true">
+              <img src={functionalAgingImage} alt="" loading="lazy" />
+            </MotionFigure>
             <div className="container">
               <article className="match-promo-card">
                 <h2>{page.sections[1].title}</h2>
@@ -439,9 +445,6 @@ function RemainingTreatmentPage({ page }) {
                 <CheckList items={page.sections[1].items} />
                 <ButtonLink>Reserve Your Session</ButtonLink>
               </article>
-              <MotionFigure className="match-functional-aging-image">
-                <img src={functionalAgingImage} alt="Active older adults playing tennis" loading="lazy" />
-              </MotionFigure>
             </div>
           </MotionSection>
         </>

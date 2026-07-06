@@ -75,7 +75,7 @@ export function MotionBackground() {
           },
           animation: {
             enable: true,
-            speed: shouldReduceMotion ? 0.06 : 0.12,
+            speed: 0.18,
             minimumValue: 0.18,
             sync: false
           }
@@ -87,7 +87,7 @@ export function MotionBackground() {
           },
           animation: {
             enable: true,
-            speed: shouldReduceMotion ? 0.06 : 0.16,
+            speed: 0.22,
             minimumValue: 2.8,
             sync: false
           }
@@ -97,9 +97,9 @@ export function MotionBackground() {
         },
         move: {
           enable: true,
-          speed: shouldReduceMotion ? 0.025 : 0.055,
+          speed: 0.30,
           direction: "none",
-          random: false,
+          random: true,
           straight: false,
           decay: 0,
           outModes: {
